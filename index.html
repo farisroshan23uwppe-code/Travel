@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel Hero</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<!-- icon -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+<style>
+
+/* Navbar */
+.navbar {
+    background: white;
+    padding: 15px 0;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    color: #007bff !important;
+}
+/* https://images.unsplash.com/photo-1501785888041-af3ef285b470 */
+/* Hero Section */
+.hero {
+    height: 90vh;
+    background: url('image/beach3.jpg') center/cover no-repeat;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* Dark overlay */
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+}
+
+/* Content */
+.hero-content {
+    position: relative;
+    color: white;
+    max-width: 700px;
+}
+
+.hero h1 {
+    font-size: 60px;
+    font-weight: 900;
+}
+
+/* Yellow box */
+.info-box {
+    background: #ffc107;
+    color: black;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+/* Button */
+.btn-dark-custom {
+    background: black;
+    color: white;
+    border-radius: 30px;
+    padding: 10px 20px;
+}
+
+/* Bestseller text */
+.tag {
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+.carousel-item img {
+    object-fit: cover;
+}
+
+/* Make carousel behind content */
+.carousel {
+    z-index: 0;
+}
+
+.hero-content {
+    z-index: 2;
+}
+/* Navbar links hover */
+.navbar-nav .nav-link {
+    position: relative;
+    color: #333;
+    transition: 0.3s;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #007bff;
+}
+
+/* Underline animation */
+.navbar-nav .nav-link::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    left: 0;
+    bottom: -5px;
+    background: #007bff;
+    transition: 0.3s;
+}
+
+.navbar-nav .nav-link:hover::after {
+    width: 100%;
+}
+
+/* Navbar brand hover */
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: 0.3s;
+}
+
+.navbar-brand:hover {
+    color: #0056b3 !important;
+    transform: scale(1.05);
+}
+
+/* Logo rotate effect */
+.navbar-brand img {
+    transition: 0.4s;
+}
+
+.navbar-brand:hover img {
+    transform: rotate(15deg) scale(1.1);
+}
+/* Section */
+#card {
+    padding: 60px 0;
+}
+
+/* Title */
+#card-title {
+    font-size: 50px;
+    font-weight: 800;
+}
+
+/* Card */
+.story-card {
+    background: white;
+    border-radius: 5px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.story-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Image */
+.story-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+/* Content */
+.story-content {
+    padding: 20px;
+}
+
+.meta {
+    font-size: 12px;
+    color: gray;
+    letter-spacing: 1px;
+}
+
+.story-title {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+/* Button */
+.read-btn {
+    border: 1px solid #333;
+    padding: 8px 15px;
+    border-radius: 20px;
+    background: transparent;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.read-btn:hover {
+    background: black;
+    color: white;
+}
+/* Section */
+.promo-section {
+    padding: 60px 0;
+    position: relative;
+}
+
+/* Yellow title */
+.promo-title {
+    position: absolute;
+    top: 0;
+    left: 50px;
+    background: #ffc107;
+    padding: 20px 40px;
+    font-size: 40px;
+    font-weight: 800;
+    z-index: 10;
+}
+
+/* Card */
+.promo-card {
+    position: relative;
+    height: 400px;
+    overflow: hidden;
+}
+
+/* Image */
+.promo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Overlay */
+.promo-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 30px;
+    background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+    color: white;
+}
+
+/* Text */
+.promo-overlay h2 {
+    font-size: 40px;
+    font-weight: 900;
+}
+
+/* Button */
+.promo-btn {
+    border: 1px solid white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    background: transparent;
+    color: white;
+    margin-top: 10px;
+}
+
+.promo-btn:hover {
+    background: white;
+    color: black;
+}
+.section-title1 {
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.card-box1 {
+    position: relative;
+    overflow: hidden;
+    height:580px;
+    border-radius: 10px;
+}
+
+.card-box1 img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+     transition: transform 0.5s ease;
+}
+
+.overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 30px;
+    color: white;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    transition: background 0.4s ease;
+}
+
+.overlay h1 {
+    font-size: 42px;
+    font-weight: bold;
+}
+
+.overlay p {
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+.btn-custom {
+    border-radius: 30px;
+    padding: 10px 20px;
+    background: white;
+    color: black;
+    font-weight: 500;
+     opacity: 0;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+}
+/* Section */
+.hero1 {
+    background: #e9e9e9;
+    padding: 100px 20px;
+    text-align: center;
+}
+
+/* Heading */
+.hero1 h1 {
+    font-size: 64px;
+    font-weight: 800;
+    color: #222;
+    margin-bottom: 30px;
+}
+
+/* Paragraph */
+.hero1 p {
+    max-width: 900px;
+    margin: 0 auto;
+    font-size: 20px;
+    color: #666;
+    line-height: 1.7;
+}
+/* Card */
+.insta-card {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+        border: 2px solid #000000;
+
+}
+
+/* Header */
+.insta-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+}
+
+.profile img {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.btn-profile {
+    background: #4e73df;
+    color: white;
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 12px;
+}
+
+/* Image */
+.insta-img {
+    position: relative;
+}
+
+.insta-img img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+}
+
+/* Play Button */
+.play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 50px;
+    color: white;
+    opacity: 0.8;
+    cursor: pointer;
+}
+
+/* Footer */
+.insta-footer {
+    padding: 12px;
+}
+
+.icons {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.icons span {
+    margin-right: 15px;
+    cursor: pointer;
+}
+
+.likes {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.comment-box {
+    border-top: 1px solid #ddd;
+    padding-top: 8px;
+    color: #777;
+}
+.newsletter {
+    background: #174ea6;
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+    position: relative;
+}
+
+/* Pink tag */
+.tag-box {
+    position: absolute;
+    top: -20px;
+    left: 50px;
+    background: #e68ac6;
+    color: black;
+    padding: 15px 25px;
+    font-weight: bold;
+    transform: rotate(-5deg);
+}
+
+/* Heading */
+.newsletter h1 {
+    font-size: 48px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+/* Sub text */
+.newsletter p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+/* Input */
+.newsletter input {
+    width: 400px;
+    max-width: 90%;
+    padding: 15px;
+    border: none;
+    background: #ddd;
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+/* Button */
+.newsletter button {
+    margin-top: 20px;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 30px;
+    background: #ddd;
+    color: #333;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* Bottom text */
+.small-text {
+    margin-top: 40px;
+    font-size: 14px;
+}
+
+.small-text a {
+    color: white;
+    text-decoration: underline;
+}
+.lp-footer {
+    background: linear-gradient(135deg, #1f2a2e, #111);
+    color: #ddd;
+    padding: 80px 0 30px;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Glass effect sections */
+.lp-footer .col-md-4,
+.lp-footer .col-md-2,
+.lp-footer .col-md-3 {
+    backdrop-filter: blur(10px);
+}
+
+/* Logo */
+.logo {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+.logo span {
+    color: #00d4ff;
+    font-weight: 300;
+}
+
+/* Tagline */
+.tagline {
+    font-size: 13px;
+    letter-spacing: 3px;
+    opacity: 0.7;
+}
+
+/* Links */
+.lp-footer ul {
+    list-style: none;
+    padding: 0;
+}
+.lp-footer ul li {
+    margin-bottom: 10px;
+    transition: 0.3s;
+    position: relative;
+}
+.lp-footer ul li:hover {
+    color: #00d4ff;
+    transform: translateX(8px);
+}
+
+/* Headings */
+.lp-footer h6 {
+    color: #888;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+/* Social Icons */
+.socials span {
+    font-size: 20px;
+    margin-right: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.socials span:hover {
+    color: #00d4ff;
+    transform: scale(1.2);
+}
+
+/* Newsletter */
+.newsletter {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    margin-top: 50px;
+    padding-top: 50px;
+    text-align: center;
+}
+
+/* Input modern */
+.newsletter input {
+    width: 320px;
+    padding: 14px;
+    border-radius: 30px;
+    border: none;
+    outline: none;
+    background: rgba(255,255,255,0.1);
+    color: white;
+    text-align: center;
+    backdrop-filter: blur(5px);
+}
+
+/* Button modern */
+.signup-btn {
+    margin-top: 15px;
+    padding: 12px 30px;
+    border-radius: 30px;
+    border: none;
+    background: linear-gradient(45deg, #00d4ff, #007bff);
+    color: white;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.signup-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(0,212,255,0.6);
+}
+
+/* Bottom */
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    margin-top: 50px;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+/* Language pill */
+.language {
+    background: rgba(255,255,255,0.1);
+    padding: 8px 20px;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+.language:hover {
+    background: #00d4ff;
+    color: black;
+}
+.socials span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    margin-right: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 18px;
+}
+
+/* Hover colors (real brand feel) */
+.socials span:hover {
+    transform: translateY(-5px);
+}
+
+/* Individual colors */
+.socials span:nth-child(1):hover {
+    background: #1877f2; /* Facebook */
+}
+.socials span:nth-child(2):hover {
+    background: #e4405f; /* Instagram */
+}
+.socials span:nth-child(3):hover {
+    background: #25d366; /* WhatsApp */
+}
+.socials span:nth-child(4):hover {
+    background: #1da1f2; /* Twitter */
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg">
+<div class="container">
+
+    <a data-aos="fade-zoom-in" data-aos-easing="ease-in-back" data-aos-delay="300" data-aos-offset="0"
+                    data-aos="fade-down" data-aos-duration="1000" class="navbar-brand" href="exam.html">Travel <img src="image/airplane.png" alt="Logo" width="40" height="40" class="me-2">Adventures</a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-center" id="menu">
+        <ul class="navbar-nav">
+            <li data-aos="fade-zoom-in" data-aos-easing="ease-in-back" data-aos-delay="300" data-aos-offset="0"
+                    data-aos="fade-down" data-aos-duration="1000" class="nav-item"><a class="nav-link" href="#">DESTINATIONS</a></li>
+            <li data-aos="fade-zoom-in" data-aos-easing="ease-in-back" data-aos-delay="300" data-aos-offset="0"
+                    data-aos="fade-down" data-aos-duration="1300" class="nav-item"><a class="nav-link" href="#">BOOKS</a></li>
+            <li data-aos="fade-zoom-in" data-aos-easing="ease-in-back" data-aos-delay="300" data-aos-offset="0"
+                    data-aos="fade-down" data-aos-duration="1600" class="nav-item"><a class="nav-link" href="#">TRIPS</a></li>
+            <li data-aos="fade-zoom-in" data-aos-easing="ease-in-back" data-aos-delay="300" data-aos-offset="0"
+                    data-aos="fade-down" data-aos-duration="1900" class="nav-item"><a class="nav-link" href="#">INSPIRATION</a></li>
+        </ul>
+    </div>
+
+    <div>
+       <a data-aos="fade-zoom-in" data-aos-easing="ease-in-back" data-aos-delay="300" data-aos-offset="0"
+                    data-aos="fade-down" data-aos-duration="2100" href="modeal1.html" class="btn btn-dark rounded-pill">SIGN IN</a>
+    </div>
+
+</div>
+</nav>
+
+
+
+<!-- jQuery Example -->
+<script>
+$(function(){
+    $(".btn-dark-custom").click(function(){
+        alert("Sorry bro.. 😎");
+    });
+});
+</script>
+<!-- Hero -->
+<section class="hero">
+
+<!-- Carousel -->
+<div id="heroCarousel" class="carousel slide carousel-fade position-absolute w-100 h-100" data-bs-ride="carousel" data-bs-interval="2000">
+
+    <div data-aos="fade-zoom-in" data-aos-easing="ease-in-back" data-aos-delay="300" data-aos-offset="0"
+                    data-aos="fade-down" data-aos-duration="3000" class="carousel-inner h-100">
+
+        <div class="carousel-item active h-100">
+            <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470" 
+                 class="d-block w-100 h-100 object-fit-cover">
+        </div>
+
+        <div class="carousel-item h-100">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee" 
+                   class="d-block w-100 h-100 object-fit-cover">
+        </div>
+
+        <div class="carousel-item h-100">
+            <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e" 
+                 class="d-block w-100 h-100 object-fit-cover">
+        </div>
+
+    </div>
+
+</div>
+<!-- Overlay + Content -->
+<div class="container position-relative">
+
+    <div class="hero-content">
+        <p class="tag">BESTSELLER</p>
+        <h1>WHERE TO GO WHEN: HIKING</h1>
+        <div class="info-box">
+            <p>
+            Where should you hike next? Find 96 spectacular trails around the globe and the best months to explore them.
+            </p>
+            <button class="btn btn-dark-custom mt-2">GET THE BOOK →</button>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- cardssss -->
+<section class="section" id="card">
+<div class="container">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="section-title" id="card-title">Latest travel stories</h2>
+        <a href="#" class="text-dark text-decoration-underline">VIEW ALL</a>
+    </div>
+
+    <!-- Cards -->
+    <div class="row g-4">
+
+        <!-- Card 1 -->
+        <div class="col-md-3">
+            <div class="story-card" >
+                <img src="image/card1.webp">
+                <div class="story-content">
+                    <div class="meta">JUL 8, 2026 • 7 MIN READ</div>
+                    <div class="story-title">The best beaches on Cape Cod</div>
+                    <button class="read-btn">READ STORY</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-md-3">
+                <div class="story-card">
+                <img src="image/card2.webp">
+                <div class="story-content">
+                    <div class="meta">JUL 7, 2026 • 9 MIN READ</div>
+                    <div class="story-title">The 8 best surf spots in Indonesia</div>
+                    <button class="read-btn">READ STORY</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="col-md-3">
+            <div class="story-card">
+                <img src="image/card3.webp">
+                <div class="story-content">
+                    <div class="meta">JUL 7, 2026 • 11 MIN READ</div>
+                    <div class="story-title">How to visit Crete on a budget</div>
+                    <button class="read-btn">READ STORY</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="col-md-3">
+            <div class="story-card">
+                <img src="image/card4.webp">
+                <div class="story-content">
+                    <div class="meta">JUL 7, 2026</div>
+                    <div class="story-title">When should you plan your next trip?</div>
+                    <button class="read-btn">READ STORY</button>
+                </div>
+            </div>
+        </div>
+         <!-- Card 5 -->
+        <div class="col-md-3">
+            <div class="story-card">
+                <img src="image/card5.webp">
+                <div class="story-content">
+                    <div class="meta">JUL 7, 2026</div>
+                    <div class="story-title">When should you plan your next trip?</div>
+                    <button class="read-btn">READ STORY</button>
+                </div>
+            </div>
+        </div>
+          <!-- Card 6 -->
+        <div class="col-md-3">
+            <div class="story-card">
+                <img src="image/card6.webp">
+                <div class="story-content">
+                    <div class="meta">JUL 7, 2026</div>
+                    <div class="story-title">When should you plan your next trip?</div>
+                    <button class="read-btn">READ STORY</button>
+                </div>
+            </div>
+        </div>
+          <!-- Card 7 -->
+        <div class="col-md-3">
+            <div class="story-card">
+                <img src="image/card7.webp">
+                <div class="story-content">
+                    <div class="meta">JUL 7, 2026</div>
+                    <div class="story-title">When should you plan your next trip?</div>
+                    <button class="read-btn">READ STORY</button>
+                </div>
+            </div>
+        </div>
+          <!-- Card 8 -->
+        <div class="col-md-3">
+            <div class="story-card">
+                <img src="image/card8.webp">
+                <div class="story-content">
+                    <div class="meta">JUL 7, 2026</div>
+                    <div class="story-title">When should you plan your next trip?</div>
+                    <button class="read-btn">READ STORY</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- next one  -->
+
+<section class="promo-section">
+<div class="container position-relative">
+
+    <!-- Title -->
+    <div class="promo-title">
+        What's new at Lonely Planet
+    </div>
+
+    <div class="row g-4 mt-5">
+
+        <!-- Left Card -->
+        <div class="col-md-6">
+            <div class="promo-card">
+                <a href="https://www.lonelyplanet.com/campaigns/ultimate-guide-to-summer"><img src="image/promo1.webp"></a>
+
+                <div class="promo-overlay">
+                    <small>SUMMER 2026 TRAVEL</small>
+                    <h2>WHERE TO GO THIS SUMMER</h2>
+                    <button class="promo-btn">VIEW THE LIST →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Card -->
+        <div class="col-md-6">
+            <div class="promo-card">
+                <a href="https://apps.apple.com/us/app/lonely-planet-plan-travel/id6743324581"><img src="image/promo2.webp"></a>
+
+                <div class="promo-overlay">
+                    <small>NOW IN SELECT MARKETS</small>
+                    <h2>THE LONELY PLANET APP</h2>
+                    <button class="promo-btn">DOWNLOAD NOW →</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+
+
+<!-- new -->
+
+
+<div class="container py-5 bg-dark">
+
+    <div class="d-flex justify-content-between mb-4">
+        <div class="section-title1">YOUR TRAVEL BEGINS HERE.</div>
+        <div class="section-title1">CHOOSE YOUR FIRST STEP.</div>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- BOOKS -->
+        <div class="col-md-4">
+            <div class="card-box1">
+                <img src="image/cardbox1.jpg">
+                <div class="overlay">
+                    <p>SHOP</p>
+                    <h1>BOOKS</h1>
+                    <button class="btn btn-custom mt-3">BEST SELLING GUIDES →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- STORIES -->
+        <div class="col-md-4">
+            <div class="card-box1">
+                <img src="image/cardbox2.jpg">
+                <div class="overlay">
+                    <p>READ</p>
+                    <h1>STORIES</h1>
+                    <button class="btn btn-custom mt-3">FIND INSPIRATION →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- JOURNEYS -->
+        <div class="col-md-4">
+            <div class="card-box1">
+                <img src="image/cardbox3.jpg">
+                <div class="overlay">
+                    <p>TRAVEL WITH US</p>
+                    <h1>JOURNEYS</h1>
+                    <button class="btn btn-custom mt-3">START PLANNING →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+$(document).ready(function(){
+
+    $(".card-box1").hover(
+        function() {
+            // Zoom image
+            $(this).find("img").css("transform", "scale(1.1)");
+
+            // Darker overlay
+            $(this).find(".overlay").css("background", "linear-gradient(to top, rgba(0,0,0,0.9), transparent)");
+
+            // Animate button
+            $(this).find(".btn-custom").stop().animate({
+                opacity: 1,
+                marginTop: "0px"
+            }, 300);
+        },
+        function() {
+            // Reset image
+            $(this).find("img").css("transform", "scale(1)");
+
+            // Reset overlay
+            $(this).find(".overlay").css("background", "linear-gradient(to top, rgba(0,0,0,0.7), transparent)");
+
+            // Hide button
+            $(this).find(".btn-custom").stop().animate({
+                opacity: 0,
+                marginTop: "20px"
+            }, 300);
+        }
+    );
+
+});
+</script>
+
+
+
+
+
+
+<section class="hero1">
+    <h1>The Lonely Planet Correspondent Network</h1>
+    <p>
+        The Lonely Planet Correspondent Network is a global community of travel creators sharing local stories and insights. 
+        Trained in Lonely Planet's writers' manual, our correspondents cover 20+ places and areas of expertise. 
+        Follow @lonelyplanet to see more.
+    </p>
+</section>
+<script>
+$(document).ready(function(){
+
+    $(".hero1 h1").hide().fadeIn(1000);
+
+    $(".hero1 p").hide().delay(400).fadeIn(1200);
+
+});
+</script>
+
+
+
+
+
+
+
+
+<div class="container py-5">
+    <div class="row">
+
+        <!-- CARD -->
+        <div class="col-md-4">
+            <div class="insta-card">
+
+                <div class="insta-header">
+                    <div class="profile">
+                        <img src="image/messi.jpg">
+                        <div>
+                            <strong>Lionel Messi</strong><br>
+                            <small>Original audio</small>
+                        </div>
+                    </div>
+                    <button class="btn btn-profile">View profile</button>
+                </div>
+
+                <div class="insta-img">
+                    <img src="image/messi2.jpg">
+                    <div class="play-btn">▶</div>
+                </div>
+
+                <div class="insta-footer">
+                    <div class="icons">
+                        <span class="like">♡</span>
+                        <span>💬</span>
+                        <span>⤴</span>
+                    </div>
+                    <div class="likes">3,859 likes</div>
+                    <div class="comment-box">Add a comment...</div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Duplicate for 3 cards -->
+        <div class="col-md-4">
+            <div class="insta-card">
+                <div class="insta-header">
+                    <div class="profile">
+                        <img src="image/cr7.jpg">
+                        <div>
+                            <strong>Cristiano Ronaldo</strong><br>
+                            <small>Original audio</small>
+                        </div>
+                    </div>
+                    <button class="btn btn-profile">View profile</button>
+                </div>
+
+                <div class="insta-img">
+                    <img src="image/cr72.jpg">
+                    <div class="play-btn">▶</div>
+                </div>
+
+                <div class="insta-footer">
+                    <div class="icons">
+                        <span class="like">♡</span>
+                        <span>💬</span>
+                        <span>⤴</span>
+                    </div>
+                    <div class="likes">11,702 likes</div>
+                    <div class="comment-box">Add a comment...</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="insta-card">
+                <div class="insta-header">
+                    <div class="profile">
+                        <img src="image/njr.jpg">
+                        <div>
+                            <strong>Neymar Jr </strong><br>
+                            <small>Original audio</small>
+                        </div>
+                    </div>
+                    <button class="btn btn-profile">View profile</button>
+                </div>
+
+                <div class="insta-img">
+                    <img src="image/njr2.jpg">
+                    <div class="play-btn">▶</div>
+                </div>
+
+                <div class="insta-footer">
+                    <div class="icons">
+                        <span class="like">♡</span>
+                        <span>💬</span>
+                        <span>⤴</span>
+                    </div>
+                    <div class="likes">15,622 likes</div>
+                    <div class="comment-box">Add a comment...</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+$(document).ready(function(){
+
+    // Like button toggle ❤️
+    $(".like").click(function(){
+        if($(this).text() == "♡"){
+            $(this).text("♥").css("color","red");
+        } else {
+            $(this).text("♡").css("color","black");
+        }
+    });
+
+    // Play button click effect
+    $(".play-btn").click(function(){
+        alert("Video Play Triggered 🎬");
+    });
+
+});
+</script>
+
+<body>
+<section class="newsletter">
+    <div class="tag-box">OUR GUIDES.<br>YOUR STORIES.</div>
+
+    <div class="content">
+        <h1>SUBSCRIBE TO THE LONELY PLANET NEWSLETTER</h1>
+        <p>Get access to everything Lonely Planet, plus 20% off your first order.</p>
+
+        <input type="email" placeholder="ENTER YOUR EMAIL">
+
+        <br>
+
+        <button>SUBSCRIBE NOW</button>
+
+        <p class="small-text">
+            Subscribe to our newsletters and promotions. 
+            <a href="#">Read our Privacy Policy.</a>
+        </p>
+    </div>
+</section>
+<script>
+$(document).ready(function(){
+    $(".newsletter button").click(function(){
+        alert("Subscribed successfully 🎉");
+    });
+});
+</script>
+
+
+
+
+
+<footer class="lp-footer">
+  <div class="container">
+
+    <div class="row">
+
+      <!-- LEFT -->
+      <div class="col-md-4 mb-4">
+        <h2 class="logo">lonely <span>planet</span></h2>
+        <p class="tagline">OUR GUIDES. YOUR STORIES.</p>
+
+        <hr>
+
+        <h5>Travel with the app</h5>
+        <div class="store-btns">
+          <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" height="40">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" height="40">
+        </div>
+
+        <hr>
+
+        <h5>Follow us</h5>
+                <div class="socials">
+                <span><i class="fab fa-facebook-f"></i></span>
+                <span><i class="fab fa-instagram"></i></span>
+                <span><i class="fab fa-whatsapp"></i></span>
+                <span><i class="fab fa-twitter"></i></span>
+                </div>
+      </div>
+
+      <!-- COLUMN 2 -->
+      <div class="col-md-2">
+        <h6>BOOK YOUR TRIP</h6>
+        <ul>
+          <li>Lonely Planet Journeys</li>
+          <li>Popular Itineraries</li>
+          <li>Custom Trips</li>
+        </ul>
+
+        <h6 class="mt-4">SHOP</h6>
+        <ul>
+          <li>Guidebooks</li>
+          <li>Lonely Planet Kids</li>
+          <li>Gift & Inspirational Books</li>
+          <li>Non-English Guides</li>
+        </ul>
+      </div>
+
+      <!-- COLUMN 3 -->
+      <div class="col-md-3">
+        <h6>TOP DESTINATIONS</h6>
+        <ul>
+          <li>Japan</li>
+          <li>China</li>
+          <li>Thailand</li>
+          <li>Vietnam</li>
+          <li>Türkiye</li>
+          <li>Italy</li>
+          <li>India</li>
+          <li>Costa Rica</li>
+          <li>Portugal</li>
+          <li>Taiwan</li>
+        </ul>
+      </div>
+
+      <!-- COLUMN 4 -->
+      <div class="col-md-3">
+        <h6>ABOUT</h6>
+        <ul>
+          <li>About Lonely Planet</li>
+          <li>Correspondent Network</li>
+          <li>Contact Us</li>
+          <li>Trade and Advertising</li>
+          <li>Privacy Policy</li>
+          <li>Terms and Conditions</li>
+          <li>Work For Us</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- NEWSLETTER -->
+    <div class="newsletter mt-5">
+      <h3>Join our Newsletter</h3>
+      <p>Get exclusive discounts & more!</p>
+
+      <input type="text" placeholder="EMAIL ADDRESS">
+      <br>
+      <button class="signup-btn">SIGN UP</button>
+
+      <p class="small-text">
+        Subscribe to Lonely Planet newsletters and promotions.
+      </p>
+    </div>
+
+    <!-- BOTTOM -->
+    <div class="footer-bottom">
+      <p>© 2026 Lonely Planet. All rights reserved.</p>
+
+      <div class="language">
+        LANGUAGE: ENGLISH ⌄
+      </div>
+    </div>
+
+  </div>
+</footer>
+<script>
+$(function(){
+
+  // Smooth hover glow
+  $(".lp-footer ul li").hover(function(){
+    $(this).css({
+      "text-shadow":"0 0 8px rgba(0,212,255,0.7)"
+    });
+  }, function(){
+    $(this).css("text-shadow","none");
+  });
+
+  // Button click animation
+  $(".signup-btn").click(function(){
+    $(this).text("Subscribed ✔").css("background","#28a745");
+  });
+
+  // Input focus animation
+  $(".newsletter input").focus(function(){
+    $(this).css("box-shadow","0 0 10px #00d4ff");
+  }).blur(function(){
+    $(this).css("box-shadow","none");
+  });
+
+});
+</script>
+
+
+
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init();
+    </script>
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
